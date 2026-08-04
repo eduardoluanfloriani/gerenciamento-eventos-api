@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Eventos — Calendário</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="style.css" />
+<style>
+  /* CSS CRÍTICO DO CALENDÁRIO — EMBUTIDO PARA GARANTIR QUE FUNCIONE */
+  .calendario {
+    display: grid !important;
+    grid-template-columns: repeat(7, 1fr) !important;
+    gap: 4px;
+    margin-top: 16px;
+  }
+  .calendario__cabecalho-dia {
+    text-align: center;
+    font-family: var(--fonte-utilitaria);
+    font-size: 0.72rem;
+    text-transform: uppercase;
+    font-weight: 600;
+    color: var(--ink-soft);
+    padding: 10px 0;
+    border-bottom: 1px solid var(--linha);
+  }
+  .calendario__celula {
+    aspect-ratio: 1;
+    border: 1px solid var(--linha);
+    border-radius: 3px;
+    background: #fff;
+    padding: 8px;
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    min-height: 70px;
+  }
+  .calendario__celula--vazia {
+    background: transparent;
+    border: none;
+  }
+  .calendario__celula.tem-evento {
+    background: #fffdf7;
+    border-color: var(--gold);
+  }
+  .calendario__celula.hoje {
+    border: 2px solid var(--navy);
+    background: var(--teal-soft);
+  }
+  .calendario__numero {
+    font-weight: 600;
+    font-size: 0.9rem;
+  }
+    .calendario__categorias {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    margin-top: auto;
+    min-height: 20px;
+  }
+  .categoria-tag {
+    font-size: 0.65rem;
+    font-family: var(--fonte-utilitaria);
+    padding: 2px 4px;
+    border-radius: 3px;
+    border: 1px solid;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    max-width: 100%;
+  }
+  .categoria-extra {
+    font-size: 0.6rem;
+    color: var(--ink-soft);
+    font-family: var(--fonte-utilitaria);
+  }
+  .calendario__tooltip {
+    display: none;
+    position: absolute;
+    bottom: calc(100% + 6px);
+    left: 50%;
+    transform: translateX(-50%);
+    background: var(--ink);
+    color: var(--paper);
+    padding: 8px 12px;
+    border-radius: 4px;
+    font-size: 0.78rem;
+    z-index: 10;
+    white-space: normal;
+    max-width: 200px;
+  }
+  .calendario__celula.tem-evento:hover .calendario__tooltip {
+    display: block;
+  }
+  .legenda {
+    margin-top: 28px;
+    padding-top: 20px;
+    border-top: 1px dashed var(--linha);
+  }
+  .legenda__itens {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+  }
+  .legenda__item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.88rem;
+  }
+  .legenda__cor {
+    width: 14px;
+    height: 14px;
+    border-radius: 3px;
+    display: inline-block;
+  }
+</style>
+</head>
+<body>
+
+  <header class="masthead">
+    <div class="masthead__inner">
+      <div class="masthead__title">
+        <span class="masthead__eyebrow">quadro de avisos digital</span>
+        <h1>Calendário</h1>
+      </div>
+
+      <div class="masthead__direita">
+        <a href="index.html" class="botao botao--linha" style="color: var(--paper); border-color: var(--gold);">← Voltar</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="painel-calendario">
+    <section class="calendario-wrap">
+      <div class="calendario__cabecalho">
+        <button type="button" class="botao botao--linha" id="btnMesAnterior">← Anterior</button>
+        <h2 id="tituloMes">Mês Ano</h2>
+        <button type="button" class="botao botao--linha" id="btnMesProximo">Próximo →</button>
+      </div>
+
+      <div id="mensagemCal" class="mensagem-lista" hidden></div>
+
+      <div class="calendario" id="calendarioGrid"></div>
+
+      <div class="legenda">
+        <h3>Legenda</h3>
+        <div id="legendaItens" class="legenda__itens"></div>
+      </div>
+    </section>
+  </main>
+
+  <script src="calendario.js"></script>
+</body>
+</html>

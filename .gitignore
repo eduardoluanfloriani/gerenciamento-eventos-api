@@ -1,0 +1,27 @@
+# Dependências
+node_modules/
+
+# Variáveis de ambiente (NUNCA commitar senhas)
+.env
+
+# Logs
+logs/
+*.log
+npm-debug.log*
+
+# Arquivos de sistema
+.DS_Store
+Thumbs.db
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Build (se tiver)
+dist/
+build/
+
+# Banco de dados (se tiver scripts com dados reais)
+*.sql.backup

@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Eventos — Painel de Gestão</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <header class="masthead">
+    <div class="masthead__inner">
+      <div class="masthead__title">
+        <span class="masthead__eyebrow">quadro de avisos digital</span>
+        <h1>Eventos</h1>
+      </div>
+
+          <div class="masthead__direita">
+  <a href="calendario.html" class="botao botao--linha" style="color: var(--paper); border-color: var(--gold);">📅 Calendário</a>
+
+  <div class="masthead__status" id="statusIndicador">
+    <span class="status-dot" id="statusDot"></span>
+    <span id="statusTexto">verificando conexão…</span>
+  </div>
+
+  <div class="area-usuario" id="areaUsuario"></div>
+</div>
+
+        <!-- Área de usuário (login/logout) -->
+        <div class="area-usuario" id="areaUsuario">
+          <!-- preenchido via JS -->
+        </div>
+      </div>
+
+        <!-- Área de usuário (login/logout) -->
+        <div class="area-usuario" id="areaUsuario">
+          <!-- preenchido via JS -->
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="painel" id="painelPrincipal" hidden>
+
+    <!-- Ficha de cadastro / edição -->
+    <section class="ficha" aria-labelledby="fichaTitulo">
+      <div class="ficha__perfuracao" aria-hidden="true"></div>
+      <div class="ficha__conteudo">
+        <div class="ficha__cabecalho">
+          <h2 id="fichaTitulo">Nova ficha de evento</h2>
+          <span class="ficha__numero" id="fichaModoTag">#novo</span>
+        </div>
+
+        <form id="formEvento" novalidate>
+          <input type="hidden" id="eventoId" value="" />
+
+          <div class="campo">
+            <label for="nome">Nome do evento</label>
+            <input type="text" id="nome" name="nome" placeholder="Ex: Semana de Tecnologia" required />
+            <small class="campo__erro" id="erro-nome"></small>
+          </div>
+
+          <div class="campo-linha">
+            <div class="campo">
+              <label for="data_evento">Data e hora</label>
+              <input type="datetime-local" id="data_evento" name="data_evento" required />
+              <small class="campo__erro" id="erro-data_evento"></small>
+            </div>
+            <div class="campo">
+              <label for="categoria">Categoria</label>
+              <input type="text" id="categoria" name="categoria" placeholder="Ex: Tecnologia" required />
+              <small class="campo__erro" id="erro-categoria"></small>
+            </div>
+          </div>
+
+          <div class="campo">
+            <label for="local">Local</label>
+            <input type="text" id="local" name="local" placeholder="Ex: Auditório Central" required />
+            <small class="campo__erro" id="erro-local"></small>
+          </div>
+
+          <div class="campo-linha">
+            <div class="campo">
+              <label for="capacidade">Capacidade</label>
+              <input type="number" id="capacidade" name="capacidade" min="0" placeholder="0" />
+              <small class="campo__erro" id="erro-capacidade"></small>
+            </div>
+            <div class="campo">
+              <label for="usuario_id">ID do organizador</label>
+              <input type="number" id="usuario_id" name="usuario_id" min="1" placeholder="1" />
+              <small class="campo__erro" id="erro-usuario_id"></small>
+            </div>
+          </div>
+
+          <div class="campo">
+            <label for="descricao">Descrição</label>
+            <textarea id="descricao" name="descricao" rows="3" placeholder="Do que se trata o evento?"></textarea>
+          </div>
+
+          <div class="ficha__acoes">
+            <button type="submit" class="botao botao--principal" id="btnSalvar">Cadastrar evento</button>
+            <button type="button" class="botao botao--fantasma" id="btnCancelar" hidden>Cancelar edição</button>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <!-- Lista de eventos -->
+        <!-- Lista de eventos -->
+    <section class="quadro" aria-labelledby="quadroTitulo">
+      <div class="quadro__cabecalho">
+        <h2 id="quadroTitulo">Próximos e cadastrados</h2>
+        <button type="button" class="botao botao--linha" id="btnAtualizarLista">↻ Atualizar</button>
+      </div>
+
+      <div class="filtros">
+        <input
+          type="search"
+          id="campoBusca"
+          class="filtros__busca"
+          placeholder="🔍 Buscar por nome…"
+          aria-label="Buscar eventos por nome"
+        />
+        <select id="selectCategoria" class="filtros__select" aria-label="Filtrar por categoria">
+          <option value="">Todas as categorias</option>
+        </select>
+        <label class="filtro-toggle">
+          <input type="checkbox" id="checkFuturos" />
+          Somente próximos
+        </label>
+      </div>
+
+      <div id="mensagemLista" class="mensagem-lista" hidden></div>
+
+      <ul class="lista-eventos" id="listaEventos" aria-live="polite"></ul>
+
+      <div class="carregar-mais-wrap">
+        <button type="button" class="botao botao--linha" id="btnCarregarMais" hidden>
+          Carregar mais eventos
+        </button>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Modal de login -->
+  <div class="modal-fundo" id="loginFundo">
+    <div class="modal-canhoto" role="dialog" aria-modal="true" aria-labelledby="loginTitulo">
+      <div class="modal-canhoto__serrilha" aria-hidden="true"></div>
+      <h3 id="loginTitulo">Entrar no painel</h3>
+      <p>Faça login para cadastrar, editar ou excluir eventos.</p>
+
+      <form id="formLogin" novalidate>
+        <div class="campo">
+          <label for="loginEmail">E-mail</label>
+          <input type="email" id="loginEmail" name="email" placeholder="voce@exemplo.com" required autocomplete="username" />
+        </div>
+        <div class="campo">
+          <label for="loginSenha">Senha</label>
+          <input type="password" id="loginSenha" name="senha" placeholder="••••••••" required autocomplete="current-password" />
+        </div>
+
+        <small class="campo__erro" id="erro-login"></small>
+
+        <div class="modal-canhoto__acoes">
+          <button type="submit" class="botao botao--principal" id="btnLoginSubmit">Entrar</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal de confirmação de exclusão -->
+  <div class="modal-fundo" id="modalFundo" hidden>
+    <div class="modal-canhoto" role="dialog" aria-modal="true" aria-labelledby="modalTitulo">
+      <div class="modal-canhoto__serrilha" aria-hidden="true"></div>
+      <h3 id="modalTitulo">Cancelar este evento?</h3>
+      <p id="modalTexto">Essa ação remove o evento permanentemente do quadro.</p>
+      <div class="modal-canhoto__acoes">
+        <button type="button" class="botao botao--fantasma" id="btnModalCancelar">Voltar</button>
+        <button type="button" class="botao botao--perigo" id="btnModalConfirmar">Excluir evento</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Feedback (toast) -->
+  <div class="toast" id="toast" role="status" aria-live="assertive" hidden></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
