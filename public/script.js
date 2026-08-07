@@ -104,7 +104,18 @@ function atualizarAreaUsuario() {
   if (estaLogado() && usuario) {
     areaUsuario.innerHTML = `
       <span class="area-usuario__nome">👤 ${escapeHtml(usuario.nome)}</span>
-      <button type="button" class="botao botao--linha" id="btnLogout">Sair</button>
+      <button type="button" id="btnLogout" style="
+        background: transparent;
+        color: #efeae0;
+        border: 1.5px solid #e3a72e;
+        padding: 6px 14px;
+        font-size: 0.8rem;
+        border-radius: 3px;
+        cursor: pointer;
+        font-family: 'Inter', sans-serif;
+        font-weight: 600;
+        white-space: nowrap;
+      ">Sair</button>
     `;
     document.getElementById('btnLogout').addEventListener('click', logout);
   } else {
@@ -655,12 +666,17 @@ function iniciar() {
   atualizarAreaUsuario();
 
   if (estaLogado()) {
+    // Usuário já logado: mostra o painel, esconde o login
     painelPrincipal.hidden = false;
+    loginFundo.hidden = true;
+
     const usuario = obterUsuario();
     if (usuario?.id) campoUsuarioId.value = usuario.id;
   } else {
+    // Usuário não logado: esconde o painel, mostra o login
     painelPrincipal.hidden = true;
-    abrirLogin();
+    loginFundo.hidden = false;
+    loginEmail.focus();
   }
 
   carregarCategorias();

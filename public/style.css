@@ -631,5 +631,37 @@ textarea {
     border-top: 1px dashed var(--linha);
     justify-content: flex-end;
   }
+/* ============ ÁREA DO USUÁRIO (nome + botão Sair) ============ */
+.area-usuario {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-family: var(--fonte-corpo);
+  font-size: 0.9rem;
+  color: var(--paper);
+}
 
+.area-usuario__nome {
+  font-weight: 600;
+  color: var(--paper);
+  white-space: nowrap;
+}
+
+#btnLogout {
+  background: transparent;
+  color: var(--paper) !important;
+  border: 1.5px solid var(--gold) !important;
+  padding: 6px 14px;
+  font-size: 0.8rem;
+  border-radius: 3px;
+  cursor: pointer;
+  font-family: var(--fonte-corpo);
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+#btnLogout:hover {
+  background: var(--gold);
+  color: var(--navy) !important;
+}
 }
